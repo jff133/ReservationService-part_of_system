@@ -1,0 +1,218 @@
+syntax = "proto3";
+
+option csharp_namespace = "ReservationService.Presentation.Grpc";
+
+package reservation;
+
+service ReservationGrpcService {
+  rpc CreateSpace(CreateSpaceRequest) returns (SpaceResponse);
+  rpc GetSpace(GetSpaceRequest) returns (SpaceResponse);
+  rpc GetAllSpaces(GetAllSpacesRequest) returns (GetAllSpacesResponse);
+  rpc GetAvailableSpaces(GetAvailableSpacesRequest) returns (GetAllSpacesResponse);
+  rpc UpdateSpaceStatus(UpdateSpaceStatusRequest) returns (SpaceResponse);
+
+  rpc CreateHookah(CreateHookahRequest) returns (HookahResponse);
+  rpc GetHookah(GetHookahRequest) returns (HookahResponse);
+  rpc GetAllHookahs(GetAllHookahsRequest) returns (GetAllHookahsResponse);
+  rpc GetAvailableHookahs(GetAvailableHookahsRequest) returns (GetAllHookahsResponse);
+  rpc UpdateHookahStatus(UpdateHookahStatusRequest) returns (HookahResponse);
+
+  rpc CreateReservation(CreateReservationRequest) returns (ReservationResponse);
+  rpc GetReservation(GetReservationRequest) returns (ReservationResponse);
+  rpc GetUserReservations(GetUserReservationsRequest) returns (GetReservationsResponse);
+  rpc GetActiveReservations(GetActiveReservationsRequest) returns (GetReservationsResponse);
+  rpc GetActiveReservationForItem(GetActiveReservationForItemRequest) returns (ReservationResponse);
+  rpc CompleteReservation(CompleteReservationRequest) returns (CompleteReservationResponse);
+  rpc CancelReservation(CancelReservationRequest) returns (ReservationResponse);
+  rpc CheckItemAvailability(CheckItemAvailabilityRequest) returns (CheckItemAvailabilityResponse);
+}
+
+enum SpaceType {
+  SPACE_TYPE_UNSPECIFIED = 0;
+  SPACE_TYPE_GENERAL = 1;
+  SPACE_TYPE_VIP = 2;
+}
+
+enum SpaceStatus {
+  SPACE_STATUS_UNSPECIFIED = 0;
+  SPACE_STATUS_AVAILABLE = 1;
+  SPACE_STATUS_OCCUPIED = 2;
+  SPACE_STATUS_REQUIRES_CLEANING = 3;
+}
+
+enum HookahType {
+  HOOKAH_TYPE_UNSPECIFIED = 0;
+  HOOKAH_TYPE_STANDARD = 1;
+  HOOKAH_TYPE_PREMIUM = 2;
+  HOOKAH_TYPE_LUXURY = 3;
+}
+
+enum HookahStatus {
+  HOOKAH_STATUS_UNSPECIFIED = 0;
+  HOOKAH_STATUS_AVAILABLE = 1;
+  HOOKAH_STATUS_REQUIRES_CLEANING = 2;
+  HOOKAH_STATUS_OCCUPIED = 3;
+}
+
+enum ReservableItemType {
+  RESERVABLE_ITEM_TYPE_UNSPECIFIED = 0;
+  RESERVABLE_ITEM_TYPE_SPACE = 1;
+  RESERVABLE_ITEM_TYPE_HOOKAH = 2;
+}
+
+enum ReservationStatus {
+  RESERVATION_STATUS_UNSPECIFIED = 0;
+  RESERVATION_STATUS_ACTIVE = 1;
+  RESERVATION_STATUS_COMPLETED = 2;
+  RESERVATION_STATUS_CANCELLED = 3;
+}
+
+message Space {
+  string id = 1;
+  string name = 2;
+  SpaceType type = 3;
+  string hourly_rate = 4;
+  SpaceStatus status = 5;
+}
+
+message Hookah {
+  string id = 1;
+  string name = 2;
+  string price = 3;
+  HookahType type = 4;
+  int32 stock_quantity = 5;
+  string hourly_rate = 6;
+  HookahStatus status = 7;
+}
+
+message Reservation {
+  string id = 1;
+  string user_id = 2;
+  ReservableItemType item_type = 3;
+  string item_id = 4;
+  string start_time = 5;
+  optional string end_time = 6;
+  optional string order_id = 7;
+  ReservationStatus status = 8;
+}
+
+message CreateSpaceRequest {
+  string name = 1;
+  SpaceType type = 2;
+  string hourly_rate = 3;
+}
+
+message GetSpaceRequest {
+  string id = 1;
+}
+
+message SpaceResponse {
+  optional Space space = 1;
+  bool success = 2;
+  optional string error_message = 3;
+}
+
+message GetAllSpacesRequest {
+}
+
+message GetAvailableSpacesRequest {
+}
+
+message GetAllSpacesResponse {
+  repeated Space spaces = 1;
+}
+
+message UpdateSpaceStatusRequest {
+  string id = 1;
+  SpaceStatus status = 2;
+}
+
+message CreateHookahRequest {
+  string name = 1;
+  string price = 2;
+  HookahType type = 3;
+  int32 stock_quantity = 4;
+  string hourly_rate = 5;
+}
+
+message GetHookahRequest {
+  string id = 1;
+}
+
+message HookahResponse {
+  optional Hookah hookah = 1;
+  bool success = 2;
+  optional string error_message = 3;
+}
+
+message GetAllHookahsRequest {
+}
+
+message GetAvailableHookahsRequest {
+}
+
+message GetAllHookahsResponse {
+  repeated Hookah hookahs = 1;
+}
+
+message UpdateHookahStatusRequest {
+  string id = 1;
+  HookahStatus status = 2;
+}
+
+message CreateReservationRequest {
+  string user_id = 1;
+  ReservableItemType item_type = 2;
+  string item_id = 3;
+  optional string order_id = 4;
+}
+
+message GetReservationRequest {
+  string id = 1;
+}
+
+message ReservationResponse {
+  optional Reservation reservation = 1;
+  bool success = 2;
+  optional string error_message = 3;
+}
+
+message GetUserReservationsRequest {
+  string user_id = 1;
+}
+
+message GetActiveReservationsRequest {
+}
+
+message GetReservationsResponse {
+  repeated Reservation reservations = 1;
+}
+
+message GetActiveReservationForItemRequest {
+  ReservableItemType item_type = 1;
+  string item_id = 2;
+}
+
+message CompleteReservationRequest {
+  string id = 1;
+}
+
+message CompleteReservationResponse {
+  optional Reservation reservation = 1;
+  bool success = 2;
+  optional string error_message = 3;
+  optional string total_cost = 4;
+}
+
+message CancelReservationRequest {
+  string id = 1;
+}
+
+message CheckItemAvailabilityRequest {
+  ReservableItemType item_type = 1;
+  string item_id = 2;
+}
+
+message CheckItemAvailabilityResponse {
+  bool available = 1;
+}
