@@ -4,6 +4,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{5BDE6708-6CD6-412F-BF6D-3FAE66D967BA}"
+	ProjectSection(SolutionItems) = preProject
+		src\global.json = src\global.json
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReservationService.Domain", "src\ReservationService.Domain\ReservationService.Domain.csproj", "{CC2BD370-D636-42CC-B368-70B872722BCD}"
 EndProject
